@@ -6,7 +6,9 @@
 - Daylight UI, DaylightMogul, or both. YoDaylight shows nothing without
   either.
 - The Yo addons you want in them: YoMissingRecipes, YoMissingSkills, or both.
-  YoMissingRecipes needs Glowey's Recipes: Data for its recipe data.
+  YoMissingRecipes needs Glowey's Recipes: Data for its recipe data, and
+  YoMissingSkills takes who teaches each skill and where they stand from
+  QuestieDB.
 
 There is nothing to set. YoDaylight looks for each Yo addon when you log in:
 one that is installed shows up in Daylight UI and DaylightMogul, one that isn't
@@ -54,7 +56,8 @@ which folds too.
 
 Click a missing skill, and the pane on the right says when you can learn it,
 who teaches it, what it costs, and where each trainer stands. Click a trainer
-to set a waypoint to them.
+to set a waypoint to them. Without QuestieDB, the pane says what it costs but
+not where to go, as YoMissingSkills's own pane does.
 
 ## When a Window Can't Be Reached
 

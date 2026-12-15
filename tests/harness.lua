@@ -1,6 +1,7 @@
 -- Headless test: stubs the WoW client, loads YoMissingRecipes with the real recipe data and
--- YoMissingSkills, stands in for Daylight UI's profession list and Skills page and DaylightMogul's
--- profession window, and exercises YoDaylight. The stand-ins are small models of what YoDaylight
+-- YoMissingSkills, stands in for Daylight UI's profession list and Skills page, DaylightMogul's
+-- profession window and the QuestieDB YoMissingSkills reads its trainers from, and exercises
+-- YoDaylight. The stand-ins are small models of what YoDaylight
 -- reads and wraps, written from what those addons do, not from their code.
 --
 -- usage, from the repository root:
@@ -202,6 +203,39 @@ C_Map = {
     SetUserWaypoint = function(p) LASTPIN = p end,
 }
 CreateVector2D = function(x, y) return { x = x, y = y } end
+
+-- QuestieDB, which YoMissingSkills asks who the trainers are and where they stand: a few NPCs,
+-- placed by AreaID, and its AreaID-to-uiMapID table as Lua source, as the real one keeps it.
+local QDB_NPCS = {
+    [11865] = { name = "Buliwyf Stonehand", sides = "A", flags = 19, title = "Weapon Master",
+                spawns = { [1537] = { { 61.2, 89.5 } } } },
+    [2704] = { name = "Hanashi", sides = "H", flags = 19, title = "Weapon Master", spawns = { [1637] = { { 81.5, 19.6 } } } },
+    [11868] = { name = "Sayoc", sides = "H", flags = 19, title = "Weapon Master", spawns = { [1637] = { { 81.7, 19.6 } } } },
+    [4732] = { name = "Randal Hunter", sides = "A", flags = 17, title = "Horse Riding Instructor",
+               spawns = { [12] = { { 84.3, 64.9 } } } },
+    [4752] = { name = "Kildar", sides = "H", flags = 17, title = "Wolf Riding Instructor", spawns = { [1637] = { { 69.4, 13.1 } } } },
+    [1001] = { name = "Medic", sides = "AH", flags = 17, title = "First Aid Trainer", spawns = { [1637] = { { 50, 50 } } } },
+}
+local QDB = { Enum = { npcFlags = { TRAINER = 16 } }, Npc = {}, Support = {} }
+function QDB.Npc.Exists(id) return QDB_NPCS[id] ~= nil end
+function QDB.Npc.name(id) return QDB_NPCS[id] and QDB_NPCS[id].name end
+function QDB.Npc.friendlyToFaction(id) return QDB_NPCS[id] and QDB_NPCS[id].sides end
+function QDB.Npc.spawns(id) return QDB_NPCS[id] and QDB_NPCS[id].spawns end
+function QDB.Npc.GetAllIds()
+    local ids = {}
+    for id in pairs(QDB_NPCS) do ids[#ids + 1] = id end
+    table.sort(ids)
+    return ids
+end
+function QDB.Npc.GetRaw(id, key)
+    local n = QDB_NPCS[id]
+    return n and (key == "npcFlags" and n.flags or key == "subName" and n.title) or nil
+end
+function QDB.Support.Get(name)
+    if name ~= "ZoneDB" then return nil end
+    return { private = { areaIdToUiMapId = "return { [12] = 1429, [1537] = 1455, [1637] = 1454 }" } }
+end
+GetLibQuestieDB = function(contract) return contract == 6 and QDB or nil end
 UiMapPoint = { CreateFromCoordinates = function(m, x, y) return { m = m, x = x, y = y } end }
 C_SuperTrack = { SetSuperTrackedUserWaypoint = function() end }
 C_Reputation = { GetFactionDataByID = function(id) return { name = "Faction" .. id, reaction = 5 } end }

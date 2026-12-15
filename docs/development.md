@@ -81,9 +81,10 @@ you are done.
   YoMissingSkills, and builds small models of the parts of Daylight UI and
   DaylightMogul that YoDaylight works with: Daylight UI's plugin API, its recipe
   list's functions and chips, its Skills page, and DaylightMogul's profession
-  window. It then loads YoDaylight, opens each profession and the Skills page,
-  and checks which Yo addons are bridged, the rows, their order, tooltips,
-  clicks, chips, folds, search and commands.
+  window. It also stands in for the few NPCs of QuestieDB that YoMissingSkills
+  reads its trainers from. It then loads YoDaylight, opens each profession and
+  the Skills page, and checks which Yo addons are bridged, the rows, their
+  order, tooltips, clicks, chips, folds, search and commands.
 - Write those models from what Daylight UI and DaylightMogul do, never by
   copying their code. When YoDaylight starts using another part of them, add it
   to the models and add checks for it.
