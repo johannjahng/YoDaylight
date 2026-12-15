@@ -1,5 +1,7 @@
 # YoDaylight (DaylightUI Plugin)
 
+<img src="docs/media/logo.webp" alt="YoDaylight logo" width="160" align="right">
+
 A World of Warcraft: Forever addon that brings the Yo addons into Daylight UI
 and DaylightMogul, with nothing to set. When YoMissingRecipes is installed, its
 missing recipes show in their profession windows: greyed out in Daylight UI's
