@@ -1,0 +1,42 @@
+## Interface: 16001
+## Title: YoDaylight (DaylightUI Plugin)
+## Title-zhTW: Yo Daylight 整合 (DaylightUI Plugin)
+## Title-zhCN: Yo Daylight 整合 (DaylightUI Plugin)
+## Notes: Brings the Yo addons into Daylight UI and DaylightMogul, with nothing to set: YoMissingRecipes's missing recipes in their profession windows, and YoMissingSkills's missing skills on Daylight UI's Skills page.
+## Notes-deDE: Bringt die Yo-Addons ohne jede Einstellung in Daylight UI und DaylightMogul: die fehlenden Rezepte von YoMissingRecipes in deren Berufsfenstern und die fehlenden Fertigkeiten von YoMissingSkills auf der Fertigkeitenseite von Daylight UI.
+## Notes-esES: Lleva los accesorios Yo a Daylight UI y DaylightMogul, sin nada que configurar: las recetas que faltan de YoMissingRecipes en sus ventanas de profesión y las habilidades que faltan de YoMissingSkills en la página de habilidades de Daylight UI.
+## Notes-esMX: Lleva los accesorios Yo a Daylight UI y DaylightMogul, sin nada que configurar: las recetas que faltan de YoMissingRecipes en sus ventanas de profesión y las habilidades que faltan de YoMissingSkills en la página de habilidades de Daylight UI.
+## Notes-frFR: Intègre les addons Yo à Daylight UI et DaylightMogul, sans rien à régler : les recettes manquantes de YoMissingRecipes dans leurs fenêtres de métier, et les compétences manquantes de YoMissingSkills sur la page Compétences de Daylight UI.
+## Notes-itIT: Porta gli addon Yo in Daylight UI e DaylightMogul, senza nulla da impostare: le ricette mancanti di YoMissingRecipes nelle loro finestre delle professioni e le abilità mancanti di YoMissingSkills nella pagina Abilità di Daylight UI.
+## Notes-koKR: Yo 애드온을 설정 없이 Daylight UI와 DaylightMogul에 연결합니다. YoMissingRecipes의 배우지 않은 제조법을 두 애드온의 전문 기술 창에, YoMissingSkills의 배우지 않은 기술을 Daylight UI의 기술 창에 표시합니다.
+## Notes-ptBR: Leva os addons Yo para o Daylight UI e o DaylightMogul, sem nada para configurar: as receitas que faltam do YoMissingRecipes nas janelas de profissão deles e as habilidades que faltam do YoMissingSkills na página de Habilidades do Daylight UI.
+## Notes-ruRU: Встраивает модификации Yo в Daylight UI и DaylightMogul без всяких настроек: неизученные рецепты YoMissingRecipes в их окнах профессий и неизученные навыки YoMissingSkills на странице навыков Daylight UI.
+## Notes-zhCN: 把 Yo 系列插件接进 Daylight UI 与 DaylightMogul，无需任何设置：在它们的专业窗口中显示“Yo 未学配方”的未学配方，在 Daylight UI 的技能页显示“Yo 未学技能”的未学技能。
+## Notes-zhTW: 把 Yo 系列插件接進 Daylight UI 與 DaylightMogul，無需任何設定：在它們的專業視窗中顯示「Yo 未學配方」的未學配方，在 Daylight UI 的技能頁顯示「Yo 未學技能」的未學技能。
+## Category: DaylightUI Plugins
+## Group: YoDaylight
+## Author: Johann
+## Version: 0.1.0
+## X-License: AGPL-3.0-only
+## IconTexture: Interface\Icons\INV_Scroll_03
+## OptionalDeps: DaylightUI, DaylightMogul, YoMissingRecipes, YoMissingSkills
+
+Locales\enUS.lua
+Locales\deDE.lua
+Locales\esES.lua
+Locales\frFR.lua
+Locales\itIT.lua
+Locales\koKR.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+Core.lua
+Recipes\Recipes.lua
+Recipes\Inline.lua
+Recipes\Mogul.lua
+Recipes\Pane.lua
+Recipes\Part.lua
+Skills\Skills.lua
+Skills\Page.lua
+Plugin.lua
