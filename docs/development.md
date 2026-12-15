@@ -211,9 +211,12 @@ not logs: write them as sentences and translate them.
 - Raise `## Version` in `YoDaylight.toc` in the release's own commit. Name the
   CurseForge and Wago projects `YoDaylight (DaylightUI Plugin)`, as Daylight
   UI's naming rules ask (see [Design Rules](design-rules.md#name)). On
-  CurseForge, list Daylight UI, DaylightMogul and each supported Yo addon as
-  optional dependencies: `optional-dependencies` in `.pkgmeta`, by their
-  CurseForge slugs.
+  CurseForge, list Daylight UI and each supported Yo addon as required
+  dependencies, so that the CurseForge app installs them with YoDaylight, and
+  DaylightMogul as an optional one: `required-dependencies` and
+  `optional-dependencies` in `.pkgmeta`, by their CurseForge slugs. In the
+  `.toc`, all four stay in `## OptionalDeps`: in the game, YoDaylight runs
+  with either Yo addon alone, and with DaylightMogul alone.
 - Tag the release `v<version>`, such as `v0.1.0`, with `git tag -a` (the
   packager reads annotated tags), and push the tag. That runs
   `.github/workflows/release.yml`: the
