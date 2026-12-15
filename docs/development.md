@@ -31,9 +31,8 @@ with `local ADDON, ns = ...` and shares state through `ns`.
 - World of Warcraft: Forever, the modern client (Interface 16001), to try the
   addon in the game, with Daylight UI and DaylightMogul installed.
 - YoMissingRecipes with its API, and YoMissingSkills, checked out next to this
-  repository. The tests load them from there.
-- Glowey's Recipes: Data (`DaylightRecipes_Data`), the recipe data, installed in
-  the game's `AddOns` folder. The tests read it from there.
+  repository. The tests load them from there, and the recipe data from
+  YoMissingRecipes's own data addon, `YoMissingRecipes_Data`.
 - [LuaJIT](https://luajit.org/) 2.1, for the tests.
 - [uv](https://docs.astral.sh/uv/), whose `uvx` runs the Markdown formatter
   rumdl.
@@ -41,14 +40,12 @@ with `local ADDON, ns = ...` and shares state through `ns`.
 ## Build and Test Commands
 
 Run these from the repository root. `<recipes>` and `<skills>` stand for
-checkouts of YoMissingRecipes and YoMissingSkills, and `<data>` for the
-`DaylightRecipes_Data` folder in the game's `_forever_\Interface\AddOns`
-folder.
+checkouts of YoMissingRecipes and YoMissingSkills.
 
 - `luajit tests/locales.lua`: checks the translations.
-- `luajit tests/harness.lua <recipes> <skills> <data> zhTW Horde dui`: the
-  headless test of the addon. The arguments after the data folder are the game
-  language, the faction and the mode:
+- `luajit tests/harness.lua <recipes> <skills> zhTW Horde dui`: the headless
+  test of the addon. The arguments after the checkouts are the game language,
+  the faction and the mode:
   - `dui`: Daylight UI's recipe list, its chips and search, and its Skills
     page.
   - `duifallback`: Daylight UI's recipe list can't be reached, so the panel

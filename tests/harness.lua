@@ -5,16 +5,16 @@
 -- reads and wraps, written from what those addons do, not from their code.
 --
 -- usage, from the repository root:
---   luajit tests/harness.lua <YoMissingRecipes> <YoMissingSkills> <DaylightRecipes_Data> [locale] [faction] [mode]
+--   luajit tests/harness.lua <YoMissingRecipes> <YoMissingSkills> [locale] [faction] [mode]
 -- mode: dui (default), duifallback, mogul, mogulfallback, nodui (DaylightMogul without Daylight UI),
 -- recipesonly and skillsonly (Daylight UI with only that Yo addon), none (Daylight UI with neither)
 
-local USAGE = "usage: luajit tests/harness.lua <YoMissingRecipes> <YoMissingSkills> <DaylightRecipes_Data> [locale] [faction] [mode]"
+local USAGE = "usage: luajit tests/harness.lua <YoMissingRecipes> <YoMissingSkills> [locale] [faction] [mode]"
 local ymrDir = assert(arg[1], USAGE)
 local ymsDir = assert(arg[2], USAGE)
-local dataDir = assert(arg[3], USAGE)
-LOCALE, FACTION = arg[4] or "zhTW", arg[5] or "Horde"
-local MODE = arg[6] or "dui"
+local dataDir = ymrDir .. "/YoMissingRecipes_Data"
+LOCALE, FACTION = arg[3] or "zhTW", arg[4] or "Horde"
+local MODE = arg[5] or "dui"
 local MOGUL_ON = MODE == "mogul" or MODE == "mogulfallback" or MODE == "nodui"
 local DUI_ON = MODE ~= "nodui"
 local HAVE_YMR = MODE ~= "skillsonly" and MODE ~= "none"
@@ -284,10 +284,10 @@ C_AddOns = {
     end,
     IsAddOnLoaded = function() return false end,
     LoadAddOn = function(name)
-        check(name == "DaylightRecipes_Data", "unexpected LoadAddOn", name)
+        check(name == "YoMissingRecipes_Data", "unexpected LoadAddOn", name)
         local ns2 = {}
-        for _, f in ipairs(readToc(dataDir, "DaylightRecipes_Data")) do
-            assert(loadfile(dataDir .. "/" .. f))("DaylightRecipes_Data", ns2)
+        for _, f in ipairs(readToc(dataDir, "YoMissingRecipes_Data")) do
+            assert(loadfile(dataDir .. "/" .. f))("YoMissingRecipes_Data", ns2)
         end
         return true
     end,
@@ -845,7 +845,7 @@ end
 ---------------------------------------------------------------- the professions
 local catOf, g = {}, nil
 ymr.Data.Load()
-g = DaylightRecipesData.tables
+g = YoMissingRecipesData.tables
 for id, row in pairs(g.Recipes) do catOf[id] = (g.ShelfSpellCats and g.ShelfSpellCats[id]) or row[6] end
 local function knowUnder(line, skill)
     local list = {}

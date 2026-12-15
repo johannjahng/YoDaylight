@@ -6,9 +6,8 @@
 - Daylight UI, DaylightMogul, or both. YoDaylight shows nothing without
   either.
 - The Yo addons you want in them: YoMissingRecipes, YoMissingSkills, or both.
-  YoMissingRecipes needs Glowey's Recipes: Data for its recipe data, and
-  YoMissingSkills takes who teaches each skill and where they stand from
-  QuestieDB.
+  YoMissingRecipes brings its own recipe data, and YoMissingSkills takes who
+  teaches each skill and where they stand from QuestieDB.
 
 There is nothing to set. YoDaylight looks for each Yo addon when you log in:
 one that is installed shows up in Daylight UI and DaylightMogul, one that isn't
