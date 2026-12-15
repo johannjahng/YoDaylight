@@ -18,6 +18,7 @@
 ## Author: Johann
 ## Version: 0.1.0
 ## X-License: AGPL-3.0-only
+## X-Curse-Project-ID: 1876746
 ## IconTexture: Interface\Icons\INV_Scroll_03
 ## OptionalDeps: DaylightUI, DaylightMogul, YoMissingRecipes, YoMissingSkills
 
