@@ -61,6 +61,9 @@ translations.
 - `Plugin.lua`: starts the parts whose Yo addon is installed, at login.
 - `tests/`: headless tests run with LuaJIT (see
   [Development](docs/development.md)).
+- `.pkgmeta`: how the CurseForge packager builds the release zip.
+- `.github/workflows/release.yml`: packages and uploads a release when a tag is
+  pushed (see [Development](docs/development.md#releases)).
 
 ### What Not to Touch
 

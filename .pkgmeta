@@ -1,0 +1,12 @@
+package-as: YoDaylight
+
+ignore:
+  - AGENTS.md
+  - docs
+  - tests
+
+# CurseForge slugs. Add YoMissingRecipes' and YoMissingSkills' once their projects exist:
+# CurseForge has to know a slug before it is listed here.
+optional-dependencies:
+  - daylightui
+  - daylightmogul
