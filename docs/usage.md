@@ -4,10 +4,12 @@
 
 - World of Warcraft: Forever.
 - Daylight UI, DaylightMogul, or both. YoDaylight shows nothing without
-  either.
+  either. The CurseForge app installs Daylight UI with YoDaylight.
 - The Yo addons you want in them: YoMissingRecipes, YoMissingSkills, or both.
-  YoMissingRecipes brings its own recipe data, and YoMissingSkills takes who
-  teaches each skill and where they stand from QuestieDB.
+  The CurseForge app installs both with YoDaylight; turn off the one you don't
+  want in the AddOns list. YoMissingRecipes brings its own recipe data, and
+  YoMissingSkills takes who teaches each skill and where they stand from
+  QuestieDB.
 
 There is nothing to set. YoDaylight looks for each Yo addon when you log in:
 one that is installed shows up in Daylight UI and DaylightMogul, one that isn't
