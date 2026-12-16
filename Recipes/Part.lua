@@ -4,7 +4,7 @@ if not R then return end
 local Yo, Inline, Mogul, Pane = R.Yo, R.Inline, R.Mogul, R.Pane
 local L, YL = ns.L, R.Yo.L
 
-local FILTERS = { source = true, learnableOnly = true, showUnknown = true }
+local FILTERS = { source = true, learnableOnly = true }
 
 local duiOpen = false
 

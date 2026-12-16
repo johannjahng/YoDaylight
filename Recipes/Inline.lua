@@ -28,7 +28,7 @@ local me = ns.me
 local Craft = ns.DUI and type(ns.DUI.Craft) == "table" and ns.DUI.Craft or nil
 local List = Craft and type(Craft.List) == "table" and Craft.List or nil
 local NEEDS = { "Render", "Patch", "Line", "First", "ReportRows", "LayoutChips" }
-local FILTERS = { "source", "learnableOnly", "showUnknown" }
+local FILTERS = { "source", "learnableOnly" }
 local TRIES = 6
 local GAP, CHIP_H = 6, 24
 
