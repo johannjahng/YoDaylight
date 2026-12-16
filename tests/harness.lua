@@ -965,31 +965,70 @@ if MODE == "dui" then
     Yo.SetSetting("enabled", true)
     check(#oursDrawn() == all, "rows after Show missing recipes came on")
 
-    -- the chip after the others, or on a row of its own
-    local chip
+    -- our chips after the others, each on a row of its own when it doesn't fit
+    local chip, nowChip
     for _, c in ipairs({ DUI_PANE:GetChildren() }) do
         if c.text and c.text:GetText() == YL["Missing recipes"] then chip = c end
+        if c.text and c.text:GetText() == YL["Learnable now"] then nowChip = c end
     end
     check(chip and chip:IsShown() and chip.on == true, "no chip")
+    check(nowChip and nowChip:IsShown() and nowChip.on == Yo.GetSetting("learnableOnly"), "no Learnable now chip")
     DUI_PANE:SetWidth(600)
     List.LayoutChips(DUI_PANE)
     local _, _, _, x, y = chip:GetPoint(1)
     local _, _, _, mx, my = DUI_PANE.mats:GetPoint(1)
     check(y == my and x == mx + DUI_PANE.mats:GetWidth() + 6, "chip not after Have materials")
+    local _, _, _, nx, ny = nowChip:GetPoint(1)
+    if x + chip:GetWidth() + 6 + nowChip:GetWidth() <= 600 - List.EDGE then
+        check(ny == y and nx == x + chip:GetWidth() + 6, "Learnable now chip not after Missing recipes", nx, ny)
+    else
+        check(nx == List.EDGE and ny == y - 30, "Learnable now chip didn't wrap", nx, ny)
+    end
     DUI_PANE:SetWidth(200)
     List.LayoutChips(DUI_PANE)
     _, _, _, x, y = chip:GetPoint(1)
     local _, _, _, _, ownY = DUI_PANE.mats:GetPoint(1)
     local ownRows = (-ownY - List.CHIPS_Y) / 30
     local _, _, _, _, sy = DUI_PANE.stack.scroll:GetPoint(1)
-    check(x == List.EDGE and y == ownY - 30 and sy == -(List.TOP + 30 * (ownRows + 1)), "chip didn't wrap", x, y, sy)
+    _, _, _, nx, ny = nowChip:GetPoint(1)
+    local besides = List.EDGE + chip:GetWidth() + 6 + nowChip:GetWidth() <= 200 - List.EDGE
+    local rows = besides and 1 or 2
+    check(x == List.EDGE and y == ownY - 30, "chip didn't wrap", x, y)
+    if besides then
+        check(ny == y and nx == x + chip:GetWidth() + 6, "Learnable now chip not beside Missing recipes", nx, ny)
+    else
+        check(nx == List.EDGE and ny == y - 30, "Learnable now chip didn't wrap", nx, ny)
+    end
+    check(sy == -(List.TOP + 30 * (ownRows + rows)), "list not under our chips", sy)
     DUI_PANE:SetWidth(300)
     List.LayoutChips(DUI_PANE)
-    -- the chip is YoMissingRecipes's own "Show missing recipes", and stays to turn it back on
+    -- the chip is YoMissingRecipes's own "Show missing recipes", and stays to turn it back on;
+    -- "Learnable now" hides with the missing recipes, and the list moves up into its place
     chip:Click()
     check(Yo.GetSetting("enabled") == false and #oursDrawn() == 0 and chip.on == false and chip:IsShown(), "chip click off")
+    check(not nowChip:IsShown(), "Learnable now chip without missing recipes")
+    DUI_PANE:SetWidth(200)
+    List.LayoutChips(DUI_PANE)
+    _, _, _, _, sy = DUI_PANE.stack.scroll:GetPoint(1)
+    check(sy == -(List.TOP + 30 * (ownRows + 1)), "a row left for the hidden Learnable now chip", sy)
+    DUI_PANE:SetWidth(300)
     chip:Click()
     check(Yo.GetSetting("enabled") == true and #oursDrawn() == all and chip.on == true, "chip click on")
+    check(nowChip:IsShown(), "Learnable now chip didn't come back")
+
+    -- "Learnable now" is YoMissingRecipes's own filter: a click flips it, and a change made
+    -- elsewhere shows on the chip
+    local was = Yo.GetSetting("learnableOnly")
+    nowChip:Click()
+    check(Yo.GetSetting("learnableOnly") == not was and nowChip.on == not was, "Learnable now chip click")
+    local flipped = #oursDrawn()
+    check(flipped == expected() and flipped ~= all, "rows after Learnable now flipped", flipped, all)
+    if was then check(flipped > all, "Learnable now off didn't show more") end
+    for _, b in ipairs(oursDrawn()) do
+        check(not Yo.GetSetting("learnableOnly") or b.lineSpec.recipe.yo.learn <= 150, "a recipe needing more skill drawn")
+    end
+    Yo.SetSetting("learnableOnly", was)
+    check(nowChip.on == was and #oursDrawn() == all, "Learnable now set elsewhere")
 
     -- Daylight UI's chips for what you can make leave ours out
     List.chipOn.mats = true
@@ -1035,7 +1074,7 @@ if MODE == "dui" then
     check(Yo.GetSetting("enabled") == true and #oursDrawn() == all, "command didn't show")
     check(CHAT[#CHAT]:find(L["Missing recipes shown."], 1, true), "command said", CHAT[#CHAT])
     check(LOCALE == "enUS" or L["Missing recipes shown."] ~= "Missing recipes shown.", "command's text untranslated")
-    print("Daylight UI: rows, chip, search, filters and command")
+    print("Daylight UI: rows, chips, search, filters and command")
 end
 
 if MODE == "duifallback" then
