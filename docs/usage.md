@@ -34,6 +34,9 @@ red.
 - The "Missing recipes" chip after the list's other chips shows or hides them.
   It is YoMissingRecipes's own "Show missing recipes" setting, so the game's
   profession window follows it too.
+- The "Learnable now" chip after it, there while the missing recipes show,
+  turns that filter on or off. It is YoMissingRecipes's own filter too, the
+  same as the one in the game's Filter menu.
 - The list's search box finds them as YoMissingRecipes's does: by name, the
   item they make, their materials, the vendors and enemies that have them, and
   the quests that give them.

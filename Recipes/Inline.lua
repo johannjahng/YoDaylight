@@ -1,14 +1,16 @@
 -- Daylight UI's profession window: the missing recipes in its own recipe list, greyed out at the
--- end of their category (a category with no learned recipe yet gets its heading too), and a
--- "Missing recipes" chip after the list's chips to show or hide them. Its search finds them; its
--- Skill-ups, Have materials and Slot chips leave them out, as they're about what you can make.
+-- end of their category (a category with no learned recipe yet gets its heading too), a
+-- "Missing recipes" chip after the list's chips to show or hide them, and while they show, a
+-- "Learnable now" chip to keep to those the skill can learn now. Both work YoMissingRecipes's own
+-- settings. Its search finds them; its Skill-ups, Have materials and Slot chips leave them out, as
+-- they're about what you can make.
 --
 -- Daylight UI promises no call to add rows to that list, so this wraps its list's functions,
 -- each checked first (without them Pane.lua docks a list beside the window instead):
 --   DaylightUI.Craft.List.Render / Patch     the list read gets our rows before it's drawn
 --   DaylightUI.Craft.List.Line               our rows drawn our way: greyed, our tooltip, a map pin
 --   DaylightUI.Craft.List.First / ReportRows never pick ours, never hand ours to plugins as recipes
---   DaylightUI.Craft.List.LayoutChips        our chip after the others
+--   DaylightUI.Craft.List.LayoutChips        our chips after the others
 --   DaylightUI.Craft.List.Matches            the search finds ours as YoMissingRecipes does
 --   DaylightUI.Craft.Profit.Of               no profit for ours
 -- reading DaylightUI.Craft.List.data / .order / .lines / .pane and DaylightUI.Craft.Data.
@@ -31,7 +33,7 @@ local TRIES = 6
 local GAP, CHIP_H = 6, 24
 
 local installed = false
-local chip
+local chip, nowChip
 local prof
 local drawnSkill
 local tries = 0
@@ -224,9 +226,15 @@ local function withOwnOrder(fn, ...)
     return a
 end
 
+local function learnableOnly() return Yo.GetSetting("learnableOnly") == true end
+
+-- "Learnable now" only means something while the missing recipes show, so it hides with them.
 local function paintChip()
-    if not chip then return end
-    chip.SetOn(wanted())
+    if chip then chip.SetOn(wanted()) end
+    if nowChip then
+        nowChip.SetOn(learnableOnly())
+        nowChip:SetShown(wanted())
+    end
 end
 
 local function makeChip(pane)
@@ -237,11 +245,19 @@ local function makeChip(pane)
         ns.Tooltip(self, YL["Missing recipes"], L["Show this profession's recipes you haven't learned in the list, greyed out under their category, and where to learn or get each one."])
     end)
     chip:HookScript("OnLeave", function() GameTooltip:Hide() end)
+
+    nowChip = ns.Chip(pane, YL["Learnable now"])
+    nowChip.FitWidth()
+    nowChip:SetScript("OnClick", function() Yo.SetSetting("learnableOnly", not learnableOnly()) end)
+    nowChip:HookScript("OnEnter", function(self)
+        ns.Tooltip(self, YL["Learnable now"], YL["Only recipes your skill is high enough to learn."])
+    end)
+    nowChip:HookScript("OnLeave", function() GameTooltip:Hide() end)
     paintChip()
 end
 
--- Our chip after the last of Daylight UI's, or first on a row of its own when it doesn't fit;
--- the list then starts under that row.
+-- Our chips after the last of Daylight UI's, each first on a row of its own when it doesn't fit;
+-- the list then starts under the last row.
 local function placeChip(pane)
     if not ns.IsFrame(pane) then return end
     if not chip then makeChip(pane) end
@@ -253,29 +269,35 @@ local function placeChip(pane)
     for _, b in ipairs({ pane.skill, pane.mats, pane.profit, pane.slot }) do
         if ns.IsFrame(b) and b:IsShown() then last = b end
     end
-    if not (last and chip:IsShown()) then return end
+    if not last then return end
     local _, _, _, x, y = last:GetPoint(1)
     if type(x) ~= "number" or type(y) ~= "number" then return end
     local w = pane:GetWidth()
     if type(w) ~= "number" or w <= 0 then w = tonumber(List.W) or 300 end
     local edge = tonumber(List.EDGE) or 12
-    chip.FitWidth()
-    local cx, cy = x + last:GetWidth() + gap, y
-    if cx + chip:GetWidth() > w - edge then
-        cx, cy = edge, y - (h + gap)
-        local sf = type(pane.stack) == "table" and pane.stack.scroll
-        if ns.IsFrame(sf) and type(sf.GetNumPoints) == "function" then
-            for i = 1, sf:GetNumPoints() do
-                local p, rel, rp, px, py = sf:GetPoint(i)
-                if p == "TOPLEFT" and type(py) == "number" then
-                    sf:SetPoint(p, rel, rp, px, py - (h + gap))
-                    break
-                end
+    local cx, cy, rows = x + last:GetWidth() + gap, y, 0
+    for _, c in ipairs({ chip, nowChip }) do
+        if c:IsShown() then
+            c.FitWidth()
+            if cx + c:GetWidth() > w - edge then
+                cx, cy, rows = edge, cy - (h + gap), rows + 1
+            end
+            c:ClearAllPoints()
+            c:SetPoint("TOPLEFT", pane, "TOPLEFT", cx, cy)
+            cx = cx + c:GetWidth() + gap
+        end
+    end
+    if rows == 0 then return end
+    local sf = type(pane.stack) == "table" and pane.stack.scroll
+    if ns.IsFrame(sf) and type(sf.GetNumPoints) == "function" then
+        for i = 1, sf:GetNumPoints() do
+            local p, rel, rp, px, py = sf:GetPoint(i)
+            if p == "TOPLEFT" and type(py) == "number" then
+                sf:SetPoint(p, rel, rp, px, py - rows * (h + gap))
+                break
             end
         end
     end
-    chip:ClearAllPoints()
-    chip:SetPoint("TOPLEFT", pane, "TOPLEFT", cx, cy)
 end
 
 function Inline.Install()

@@ -22,7 +22,9 @@ The YoMissingRecipes part (`Recipes/`):
 
 - In Daylight UI's profession window it adds the missing recipes to Daylight
   UI's recipe list, greyed out at the end of their category, with a "Missing
-  recipes" chip that flips YoMissingRecipes's own "Show missing recipes".
+  recipes" chip that flips YoMissingRecipes's own "Show missing recipes" and,
+  while they show, a "Learnable now" chip that flips its "Learnable now"
+  filter.
 - In DaylightMogul's profession window it adds a "Missing recipes" chip beside
   the search box, which shows the missing recipes in place of the list.
 - When either window can't be reached, it docks a list of them beside the
@@ -51,7 +53,7 @@ translations.
   tooltips.
 - `Recipes/`: the YoMissingRecipes part.
   - `Recipes.lua`: checks YoMissingRecipes's API.
-  - `Inline.lua`: the rows in Daylight UI's recipe list and their chip.
+  - `Inline.lua`: the rows in Daylight UI's recipe list and their chips.
   - `Mogul.lua`: the chip and list in DaylightMogul's profession window.
   - `Pane.lua`: the fallback lists beside either window.
   - `Part.lua`: the part's events and wiring.
