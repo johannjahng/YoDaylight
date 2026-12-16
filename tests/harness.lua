@@ -997,10 +997,13 @@ if MODE == "dui" then
     check(#oursDrawn() == 0, "ours under Have materials")
     List.chipOn.mats = false
 
-    -- the search finds ours as YoMissingRecipes does (made items too, not only names and materials)
+    -- the search finds ours as YoMissingRecipes does (made items too, not only names and materials),
+    -- for a recipe its filters let through: by default, only those the skill can learn now
     local word
-    for _, info in ipairs(Yo.Read().items) do
-        if info.product then word = string.lower("Item" .. info.product) break end
+    for _, list in ipairs({ Yo.Pick(Yo.Read(), "") }) do
+        for _, info in ipairs(list) do
+            if not word and info.product then word = string.lower("Item" .. info.product) end
+        end
     end
     List.filter = { word = word }
     List.Render(DUI_PANE)
