@@ -26,6 +26,8 @@ The recipes you haven't learned appear greyed out in its recipe list, at the
 end of their category. Categories you have learned nothing in yet appear too.
 Each row shows the skill the recipe needs on the right.
 
+![Daylight UI's Cooking window with YoDaylight: the Missing recipes and Learnable now chips, the missing recipes greyed out with their source and skill, and one recipe's sources](media/after.webp)
+
 By default, only the recipes you can learn now show: your skill is high enough,
 and a trainer, vendor or quest of your faction, or a drop, gives them.
 YoMissingRecipes's **Learnable now** filter is on until you turn it off. With
