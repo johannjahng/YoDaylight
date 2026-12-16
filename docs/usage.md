@@ -24,8 +24,12 @@ and YoMissingSkills has nothing to set.
 With YoMissingRecipes, open a profession in Daylight UI's profession window.
 The recipes you haven't learned appear greyed out in its recipe list, at the
 end of their category. Categories you have learned nothing in yet appear too.
-Each row shows the skill the recipe needs on the right, in red while your skill
-is too low.
+Each row shows the skill the recipe needs on the right.
+
+By default, only the recipes your skill is high enough to learn show:
+YoMissingRecipes's **Learnable now** filter is on until you turn it off. With
+it off, the recipes that need more skill show too, with the skill they need in
+red.
 
 - The "Missing recipes" chip after the list's other chips shows or hides them.
   It is YoMissingRecipes's own "Show missing recipes" setting, so the game's
