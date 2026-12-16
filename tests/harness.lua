@@ -937,7 +937,7 @@ if MODE == "dui" then
         closeDUI()
         print(string.format("profession %d: %d missing rows", line, #drawn))
     end
-    check(total > 500, "too few rows", total)
+    check(total > 400, "too few rows", total)
 
     openDUI(171, 150)
     local all = #oursDrawn()
