@@ -9,9 +9,10 @@ recipe list, and behind a chip in DaylightMogul's. When YoMissingSkills is
 installed, its missing skills show on Daylight UI's Skills page. A Yo addon that
 isn't installed isn't bridged. It speaks every language the game does.
 
-| Before                                                  | After                                                                                                                                                                                        |
-| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ![Daylight UI's Cooking window](docs/media/before.webp) | ![The same window with YoDaylight: the Missing recipes and Learnable now chips, the missing recipes greyed out with their source and skill, and one recipe's sources](docs/media/after.webp) |
+| Before                                                      | After                                                                                                                                                                                        |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Daylight UI's Cooking window](docs/media/before.webp)     | ![The same window with YoDaylight: the Missing recipes and Learnable now chips, the missing recipes greyed out with their source and skill, and one recipe's sources](docs/media/after.webp) |
+| ![Daylight UI's Skills page](docs/media/skills-before.webp) | ![The same page with YoDaylight: the skills left to learn greyed out, and who teaches the one picked and where they stand](docs/media/skills-after.webp)                                     |
 
 ## Documents
 

@@ -66,6 +66,8 @@ appear greyed out at the end of their groups, with "Learnable", "Level N" or
 secondary skill yet, they come under a Secondary Skills header of their own,
 which folds too.
 
+![Daylight UI's Skills page with YoDaylight: the skills left to learn greyed out, and who teaches the one picked and where they stand](media/skills-after.webp)
+
 Click a missing skill, and the pane on the right says when you can learn it,
 who teaches it, what it costs, and where each trainer stands. Click a trainer
 to set a waypoint to them. Without QuestieDB, the pane says what it costs but
