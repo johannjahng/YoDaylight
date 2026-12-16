@@ -20,11 +20,14 @@ the description into the project's settings on CurseForge after the release.
 
 ## Description
 
-Paste this into the description in Markdown mode. The two images at the top are
-the before and after screenshots, uploaded to CurseForge.
+Paste this into the description in Markdown mode. The images at the top are the
+before and after screenshots of the Cooking window and of the Skills page,
+uploaded to CurseForge.
 
 ```markdown
 ![](https://media.forgecdn.net/attachments/description/1876746/description_1f02b570-98e9-486b-8fca-abd7377c34fc.webp) ![](https://media.forgecdn.net/attachments/description/1876746/description_059255a6-7ddd-4888-916b-53e8da6dd8fb.webp)
+
+![](https://media.forgecdn.net/attachments/description/1876746/description_8a2ca11d-2bf2-4aaf-8507-4a47d0525eb8.webp) ![](https://media.forgecdn.net/attachments/description/1876746/description_348d8938-c036-474a-8eef-859b88dbfa47.webp)
 
 **YoDaylight** brings the Yo addons into **[Daylight UI](https://www.curseforge.com/wow/addons/daylightui)** and **[DaylightMogul](https://www.curseforge.com/wow/addons/daylightmogul)**, with nothing to set. It works with Daylight UI, DaylightMogul, or both, and shows the Yo addons you have turned on: **[YoMissingRecipes](https://www.curseforge.com/wow/addons/yomissingrecipes)**, **[YoMissingSkills](https://www.curseforge.com/wow/addons/yomissingskills)**, or both. The CurseForge app installs Daylight UI and both Yo addons along with it; DaylightMogul is optional.
 
