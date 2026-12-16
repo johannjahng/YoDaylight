@@ -26,10 +26,12 @@ The recipes you haven't learned appear greyed out in its recipe list, at the
 end of their category. Categories you have learned nothing in yet appear too.
 Each row shows the skill the recipe needs on the right.
 
-By default, only the recipes your skill is high enough to learn show:
+By default, only the recipes you can learn now show: your skill is high enough,
+and a trainer, vendor or quest of your faction, or a drop, gives them.
 YoMissingRecipes's **Learnable now** filter is on until you turn it off. With
-it off, the recipes that need more skill show too, with the skill they need in
-red.
+it off, every missing recipe shows, marked as in YoMissingRecipes: the skill in
+red when you need more, "Only the other faction has it" when only the other
+faction's NPCs give it, and "Source unknown" when no source is known.
 
 - The "Missing recipes" chip after the list's other chips shows or hides them.
   It is YoMissingRecipes's own "Show missing recipes" setting, so the game's
