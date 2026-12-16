@@ -2,6 +2,7 @@ package-as: YoDaylight
 
 ignore:
   - AGENTS.md
+  - CODEOWNERS
   - docs
   - tests
 
