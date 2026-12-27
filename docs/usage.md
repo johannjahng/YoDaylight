@@ -3,21 +3,20 @@
 ## What You Need
 
 - World of Warcraft: Forever.
-- Daylight UI, DaylightMogul, or both. YoDaylight shows nothing without
-  either. The CurseForge app installs Daylight UI with YoDaylight.
+- Daylight UI. YoDaylight shows nothing without it. The CurseForge app installs
+  it with YoDaylight.
 - The Yo addons you want in them: YoMissingRecipes, YoMissingSkills, or both.
   The CurseForge app installs both with YoDaylight; turn off the one you don't
   want in the AddOns list. YoMissingRecipes brings its own recipe data, and
   YoMissingSkills takes who teaches each skill and where they stand from
   QuestieDB.
 
-There is nothing to set. YoDaylight looks for each Yo addon when you log in:
-one that is installed shows up in Daylight UI and DaylightMogul, one that isn't
-doesn't. YoDaylight has no options page in Daylight UI; General > Plugins in
-Daylight UI's options lists it, with a switch to turn it off. The Yo addons
-have no settings windows either: what you pick in YoMissingRecipes's Filter
-menu over the game's recipe list applies in Daylight UI and DaylightMogul too,
-and YoMissingSkills has nothing to set.
+There is nothing to set. YoDaylight looks for each Yo addon when you log in: one
+that is installed shows up in Daylight UI, one that isn't doesn't. YoDaylight
+has no options page in Daylight UI; General > Plugins in Daylight UI's options
+lists it, with a switch to turn it off. The Yo addons have no settings windows
+either: what you pick in YoMissingRecipes's Filter menu over the game's recipe
+list applies in Daylight UI too, and YoMissingSkills has nothing to set.
 
 ## Missing Recipes in Daylight UI
 
@@ -52,10 +51,8 @@ faction's NPCs give it, and "Source unknown" when no source is known.
 
 ## Missing Recipes in DaylightMogul
 
-With YoMissingRecipes, open a profession in DaylightMogul's profession window.
-The "Missing recipes" chip beside the search box shows the recipes you haven't
-learned in place of the list; click it again to get the list back. The search
-box searches the missing recipes while they show.
+[YoMogul](https://github.com/johannjahng/YoMogul) shows them there, from its
+version 1.2.0 on. YoDaylight did up to its version 1.0.3.
 
 ## Missing Skills in Daylight UI
 
@@ -75,8 +72,8 @@ not where to go, as YoMissingSkills's own pane does.
 
 ## When a Window Can't Be Reached
 
-Daylight UI and DaylightMogul offer no way for other addons to add rows to their
-lists, so YoDaylight reaches into them. If an update changes a profession window
+Daylight UI offers no way for other addons to add rows to its lists, so
+YoDaylight reaches into them. If an update changes the profession window
 so that YoDaylight can't find its way in, it docks a list of the missing
 recipes beside the window instead. If an update changes the Skills page that
 way, the page shows only Daylight UI's own skills until YoDaylight is updated.

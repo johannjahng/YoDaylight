@@ -8,9 +8,9 @@ commits, branches, and pull requests.
 
 YoDaylight is an addon for World of Warcraft: Forever (the modern client,
 Interface 16001). It is the one compatibility addon between the Yo addons and
-two other addons' interfaces: Daylight UI and DaylightMogul. Each Yo addon it
-supports is a part of its own, which turns on only when that addon is installed
-and reads it only through the public API that addon documents.
+Daylight UI's interface. Each Yo addon it supports is a part of its own, which
+turns on only when that addon is installed and reads it only through the public
+API that addon documents.
 
 It has no settings: no options page in Daylight UI, no saved variables. It
 bridges each Yo addon it finds at login, and the Yo addons' own settings apply.
@@ -25,10 +25,7 @@ The YoMissingRecipes part (`Recipes/`):
   recipes" chip that flips YoMissingRecipes's own "Show missing recipes" and,
   while they show, a "Learnable now" chip that flips its "Learnable now"
   filter.
-- In DaylightMogul's profession window it adds a "Missing recipes" chip beside
-  the search box, which shows the missing recipes in place of the list.
-- When either window can't be reached, it docks a list of them beside the
-  window instead.
+- When that window can't be reached, it docks a list of them beside it instead.
 
 The YoMissingSkills part (`Skills/`):
 
@@ -54,8 +51,7 @@ translations.
 - `Recipes/`: the YoMissingRecipes part.
   - `Recipes.lua`: checks YoMissingRecipes's API.
   - `Inline.lua`: the rows in Daylight UI's recipe list and their chips.
-  - `Mogul.lua`: the chip and list in DaylightMogul's profession window.
-  - `Pane.lua`: the fallback lists beside either window.
+  - `Pane.lua`: the fallback list beside that window.
   - `Part.lua`: the part's events and wiring.
 - `Skills/`: the YoMissingSkills part.
   - `Skills.lua`: checks YoMissingSkills's API.

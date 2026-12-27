@@ -7,12 +7,9 @@ ignore:
   - tests
 
 # CurseForge slugs. The CurseForge app installs required dependencies along with the addon.
-# In the game all four stay OptionalDeps in the .toc: YoDaylight runs with either Yo addon
-# alone, and with DaylightMogul alone.
+# In the game all three stay OptionalDeps in the .toc: YoDaylight runs with either Yo addon
+# alone.
 required-dependencies:
   - daylightui
   - yomissingrecipes
   - yomissingskills
-
-optional-dependencies:
-  - daylightmogul

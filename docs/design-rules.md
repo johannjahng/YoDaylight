@@ -3,28 +3,28 @@
 ## One Addon for the Family
 
 - YoDaylight is the one compatibility addon between the Yo addons and Daylight
-  UI and DaylightMogul. Each Yo addon gets a part of its own, which is on only
+  UI. Each Yo addon gets a part of its own, which is on only
   when that addon is installed.
 - Nothing to set. YoDaylight finds the Yo addons by itself and bridges each one
   that is installed. It has no settings and no options page of its own in
   Daylight UI; the Yo addons' own settings apply.
 - A part uses only the public API its Yo addon documents. The Yo addons know
-  nothing about Daylight UI or DaylightMogul.
+  nothing about Daylight UI. DaylightMogul has a plugin of its own, YoMogul.
 
 ## Show It Where the Player Already Looks
 
 - Put what a Yo addon shows inside the window the player already uses: Daylight
-  UI's and DaylightMogul's own windows and lists, in their own style. Do not
-  open a window of its own for it.
+  UI's own windows and lists, in their own style. Do not open a window of its
+  own for it.
 - A control YoDaylight adds, such as the "Missing recipes" chip, works the Yo
   addon's own setting, not a copy that can differ.
 - A list docked beside the window is only a fallback, for when the window's
   insides can't be found.
 
-## Fit In With Daylight UI and DaylightMogul
+## Fit In With Daylight UI
 
 - Use Daylight UI's promised plugin API wherever it offers what is needed. Reach
-  into its internals, or DaylightMogul's, only where it offers nothing, check
+  into its internals only where it offers nothing, check
   each part before using it, and fall back when it is missing.
 - Never change how their own rows behave. Follow their filters and search.
 
@@ -35,7 +35,7 @@
 
 ## Others' Work
 
-- Copy no code, data or art from Daylight UI, DaylightMogul or Glowey's
+- Copy no code, data or art from Daylight UI or Glowey's
   Recipes. Their authors allow plugins, not copies.
 
 ## Name

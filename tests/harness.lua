@@ -1,12 +1,11 @@
 -- Headless test: stubs the WoW client, loads YoMissingRecipes with the real recipe data and
--- YoMissingSkills, stands in for Daylight UI's profession list and Skills page, DaylightMogul's
--- profession window and the QuestieDB YoMissingSkills reads its trainers from, and exercises
--- YoDaylight. The stand-ins are small models of what YoDaylight
--- reads and wraps, written from what those addons do, not from their code.
+-- YoMissingSkills, stands in for Daylight UI's profession list and Skills page and
+-- the QuestieDB YoMissingSkills reads its trainers from, and exercises YoDaylight. The stand-ins
+-- are small models of what YoDaylight reads and wraps, written from what those addons do, not from their code.
 --
 -- usage, from the repository root:
 --   luajit tests/harness.lua <YoMissingRecipes> <YoMissingSkills> [locale] [faction] [mode]
--- mode: dui (default), duifallback, mogul, mogulfallback, nodui (DaylightMogul without Daylight UI),
+-- mode: dui (default), duifallback, nodui (without Daylight UI: nothing is bridged),
 -- recipesonly and skillsonly (Daylight UI with only that Yo addon), none (Daylight UI with neither)
 
 local USAGE = "usage: luajit tests/harness.lua <YoMissingRecipes> <YoMissingSkills> [locale] [faction] [mode]"
@@ -15,7 +14,6 @@ local ymsDir = assert(arg[2], USAGE)
 local dataDir = ymrDir .. "/YoMissingRecipes_Data"
 LOCALE, FACTION = arg[3] or "zhTW", arg[4] or "Horde"
 local MODE = arg[5] or "dui"
-local MOGUL_ON = MODE == "mogul" or MODE == "mogulfallback" or MODE == "nodui"
 local DUI_ON = MODE ~= "nodui"
 local HAVE_YMR = MODE ~= "skillsonly" and MODE ~= "none"
 local HAVE_YMS = MODE ~= "recipesonly" and MODE ~= "none"
@@ -659,27 +657,6 @@ local function fireDUI(event, ...)
     for _, fn in ipairs(duiEvents[event] or {}) do fn(...) end
 end
 
----------------------------------------------------------------- DaylightMogul's profession window
-local MOGUL_ROWS = {}
-local function buildMogul()
-    local win = CreateFrame("Frame", "DaylightMogulCraft", UIParent)
-    local pane = CreateFrame("Frame", nil, win)
-    win.pages = { recipes = { list = pane } }
-    pane.search = CreateFrame("EditBox", nil, pane)
-    pane.search._text = ""
-    pane.rarity = CreateFrame("Button", nil, pane)
-    if MODE ~= "mogulfallback" then
-        pane.chips = { skill = CreateFrame("Button", nil, pane), mats = CreateFrame("Button", nil, pane) }
-    end
-    pane.slot = CreateFrame("Button", nil, pane)
-    pane.slot:Hide()
-    local spells = CreateFrame("Frame", nil, pane)
-    spells.icons, spells.unlearn = {}, pane:CreateFontString()
-    for i = 1, 5 do MOGUL_ROWS[i] = CreateFrame("Button", nil, pane) end
-    pane.empty, pane.note = pane:CreateFontString(), pane:CreateFontString()
-    return win, pane, spells
-end
-
 ---------------------------------------------------------------- Daylight UI's naming rules
 -- Every title, the localized ones too, ends in "(DaylightUI Plugin)"; the addon sits under the
 -- "DaylightUI Plugins" heading in a group of its own; its folder isn't named like Daylight UI's.
@@ -713,7 +690,7 @@ if not DUI_ON then check(DaylightUI == nil, "Daylight UI stand-in present") end
 fire("PLAYER_LOGIN")
 check(not REGISTERED, "registered with Daylight UI: an options section of its own")
 for k in pairs(_G) do
-    check(before[k] or k == "YoDaylightRecipesPane", "YoDaylight left a global:", k)
+    check(before[k], "YoDaylight left a global:", k)
 end
 
 ---------------------------------------------------------------- what's bridged
@@ -1085,53 +1062,6 @@ if MODE == "duifallback" then
     Yo.SetSetting("enabled", false)
     check(viewRows(CRAFT_PANE) == 0, "panel rows while switched off")
     print("Daylight UI fallback: panel rows", n)
-end
-
----------------------------------------------------------------- DaylightMogul
-if MOGUL_ON then
-    setProfession(197, 150)
-    local win, pane = buildMogul()
-    fire("TRADE_SKILL_SHOW")
-    runTimers()
-    local want = expected()
-    if MODE == "mogulfallback" then
-        local side = rawget(_G, "YoDaylightRecipesPane")
-        check(side and side:IsVisible() and side:GetParent() == win, "no pane beside DaylightMogul's window")
-        check(viewRows(side) == want, "pane rows", viewRows(side), want)
-        print("DaylightMogul fallback: pane rows", want)
-    else
-        local chip
-        for _, c in ipairs({ pane:GetChildren() }) do
-            if c.kind == "Button" and ((c.text and c.text:GetText()) or (c._fs and c._fs:GetText())) == YL["Missing recipes"] then chip = c end
-        end
-        check(chip, "no chip on DaylightMogul's window")
-        if MODE == "nodui" then check(chip.template == "UIPanelButtonTemplate", "chip without Daylight UI") end
-        chip:Click()
-        runTimers()
-        local holder
-        for _, c in ipairs({ pane:GetChildren() }) do
-            if c:IsShown() and c._level == 31 then holder = c end
-        end
-        check(holder, "no list over DaylightMogul's")
-        check(viewRows(holder) == want, "rows over DaylightMogul's", viewRows(holder), want)
-        for _, r in ipairs(MOGUL_ROWS) do check(r:GetAlpha() == 0, "DaylightMogul's row left showing") end
-        MOGUL_ROWS[1]:SetAlpha(1)
-        check(MOGUL_ROWS[1]:GetAlpha() == 0, "DaylightMogul's fade showed its row")
-        pane.search:SetText("zzzz")
-        check(viewRows(holder) == 0, "DaylightMogul's search box didn't search ours")
-        pane.search:SetText("")
-        check(viewRows(holder) == want, "rows after the search")
-        chip:Click()
-        check(not holder:IsShown(), "list still over DaylightMogul's")
-        for _, r in ipairs(MOGUL_ROWS) do check(r:GetAlpha() == 1, "DaylightMogul's row left hidden") end
-        -- a page opened on purpose: it works with Show missing recipes off too
-        Yo.SetSetting("enabled", false)
-        chip:Click()
-        check(chip:IsShown() and holder:IsShown() and viewRows(holder) == want, "chip with Show missing recipes off")
-        chip:Click()
-        Yo.SetSetting("enabled", true)
-        print("DaylightMogul: chip, rows, search", want)
-    end
 end
 
 print("OK")

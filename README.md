@@ -2,12 +2,14 @@
 
 <img src="docs/media/logo.webp" alt="YoDaylight logo" width="160" align="right">
 
-A World of Warcraft: Forever addon that brings the Yo addons into Daylight UI
-and DaylightMogul, with nothing to set. When YoMissingRecipes is installed, its
-missing recipes show in their profession windows: greyed out in Daylight UI's
-recipe list, and behind a chip in DaylightMogul's. When YoMissingSkills is
-installed, its missing skills show on Daylight UI's Skills page. A Yo addon that
-isn't installed isn't bridged. It speaks every language the game does.
+A World of Warcraft: Forever addon that brings the Yo addons into Daylight
+UI, with nothing to set. When YoMissingRecipes is installed, its missing recipes
+show greyed out in Daylight UI's recipe list. When YoMissingSkills is installed,
+its missing skills show on Daylight UI's Skills page. A Yo addon that isn't
+installed isn't bridged. It speaks every language the game does.
+
+For the missing recipes in DaylightMogul's profession window, use
+[YoMogul](https://github.com/johannjahng/YoMogul).
 
 | Before                                                      | After                                                                                                                                                                                        |
 | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
