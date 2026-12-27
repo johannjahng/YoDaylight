@@ -19,17 +19,16 @@ with `local ADDON, ns = ...` and shares state through `ns`.
 
 - Daylight UI's plugin API is described in its own `docs` folder, which comes
   with it in the game's `AddOns` folder. Use what it promises first.
-- Daylight UI's profession window and Skills page, and DaylightMogul's
-  profession window, promise plugins nothing for adding rows. What YoDaylight
-  reaches for in them is listed at the top of `Recipes/Inline.lua`,
-  `Recipes/Mogul.lua` and `Skills/Page.lua`. Read their code to learn what it
+- Daylight UI's profession window and Skills page promise plugins nothing for
+  adding rows. What YoDaylight reaches for in them is listed at the top of
+  `Recipes/Inline.lua` and `Skills/Page.lua`. Read their code to learn what it
   does, never to copy it.
 - Each Yo addon's API is described in its `docs/api.md`.
 
 ## Tooling
 
 - World of Warcraft: Forever, the modern client (Interface 16001), to try the
-  addon in the game, with Daylight UI and DaylightMogul installed.
+  addon in the game, with Daylight UI installed.
 - YoMissingRecipes with its API, and YoMissingSkills, checked out next to this
   repository. The tests load them from there, and the recipe data from
   YoMissingRecipes's own data addon, `YoMissingRecipes_Data`.
@@ -50,10 +49,7 @@ checkouts of YoMissingRecipes and YoMissingSkills.
     page.
   - `duifallback`: Daylight UI's recipe list can't be reached, so the panel
     docked beside its window shows.
-  - `mogul`: DaylightMogul's chip, with Daylight UI installed.
-  - `mogulfallback`: DaylightMogul's list can't be reached, so the pane beside
-    its window shows.
-  - `nodui`: DaylightMogul's chip without Daylight UI.
+  - `nodui`: without Daylight UI; YoDaylight bridges nothing.
   - `recipesonly`, `skillsonly`: Daylight UI with only that Yo addon installed;
     the other's part stays off.
   - `none`: Daylight UI with neither; YoDaylight bridges nothing.
@@ -73,17 +69,16 @@ you are done.
 
 ## Testing Instructions
 
-- `tests/harness.lua` stands in for the game, Daylight UI and DaylightMogul. It
-  stubs the client's API, loads YoMissingRecipes with the real recipe data and
-  YoMissingSkills, and builds small models of the parts of Daylight UI and
-  DaylightMogul that YoDaylight works with: Daylight UI's plugin API, its recipe
-  list's functions and chips, its Skills page, and DaylightMogul's profession
-  window. It also stands in for the few NPCs of QuestieDB that YoMissingSkills
-  reads its trainers from. It then loads YoDaylight, opens each profession and
-  the Skills page, and checks which Yo addons are bridged, the rows, their
-  order, tooltips, clicks, chips, folds, search and commands.
-- Write those models from what Daylight UI and DaylightMogul do, never by
-  copying their code. When YoDaylight starts using another part of them, add it
+- `tests/harness.lua` stands in for the game and Daylight UI. It stubs the
+  client's API, loads YoMissingRecipes with the real recipe data and
+  YoMissingSkills, and builds small models of the parts of Daylight UI that
+  YoDaylight works with: its plugin API, its recipe list's functions and chips,
+  and its Skills page. It also stands in for the few NPCs of QuestieDB that
+  YoMissingSkills reads its trainers from. It then loads YoDaylight, opens each
+  profession and the Skills page, and checks which Yo addons are bridged, the
+  rows, their order, tooltips, clicks, chips, folds, search and commands.
+- Write those models from what Daylight UI does, never by copying its
+  code. When YoDaylight starts using another part of it, add it
   to the models and add checks for it.
 - Run the harness in at least one Chinese and one English game language, for
   both factions, and in every mode before you commit.
@@ -95,17 +90,15 @@ you are done.
   `%s`) of a text. Texts written as `YL["..."]` come from the Yo addon's own
   translations and are not checked here.
 - The harness cannot show how the rows look. After changes to `Inline.lua`,
-  `Mogul.lua`, `Pane.lua` or `Page.lua`, try the addon in the game as well,
-  with both Daylight UI and DaylightMogul.
+  `Pane.lua` or `Page.lua`, try the addon in the game as well.
 
 ## Security Considerations
 
 - Never taint the game's secure code. YoDaylight changes only Daylight UI's
-  and DaylightMogul's own Lua, through `me.Wrap`, `hooksecurefunc` and
+  own Lua, through `me.Wrap`, `hooksecurefunc` and
   `HookScript`, never the game's.
-- Check that each part of Daylight UI and DaylightMogul exists before using it,
-  and fall back to the docked list when it doesn't. Both change with their
-  updates.
+- Check that each part of Daylight UI exists before using it, and fall back to
+  the docked list when it doesn't. It changes with its updates.
 - A part's failure must not stop the others or break Daylight UI: parts are
   enabled through `pcall`, and errors are reported through
   `geterrorhandler()`.
@@ -116,8 +109,8 @@ you are done.
   what a change does and why in the commit message, not in comments. Comment
   only where the code truly needs it, such as the list at the top of a file of
   what it reaches for in another addon.
-- Indent with four spaces. Keep everything `local` or in `ns`; the only global
-  is the frame name of the pane beside DaylightMogul's window.
+- Indent with four spaces. Keep everything `local` or in `ns`; there are no
+  globals.
 - Every text a player sees goes through `L["..."]`, keyed by its English text,
   or `YL["..."]` for a text the Yo addon already translates. When you add or
   change an `L` text, add it to every file in `Locales/` and run
@@ -215,11 +208,10 @@ not logs: write them as sentences and translate them.
   CurseForge and Wago projects `YoDaylight (DaylightUI Plugin)`, as Daylight
   UI's naming rules ask (see [Design Rules](design-rules.md#name)). On
   CurseForge, list Daylight UI and each supported Yo addon as required
-  dependencies, so that the CurseForge app installs them with YoDaylight, and
-  DaylightMogul as an optional one: `required-dependencies` and
-  `optional-dependencies` in `.pkgmeta`, by their CurseForge slugs. In the
-  `.toc`, all four stay in `## OptionalDeps`: in the game, YoDaylight runs
-  with either Yo addon alone, and with DaylightMogul alone.
+  dependencies, so that the CurseForge app installs them with YoDaylight:
+  `required-dependencies` in `.pkgmeta`, by their CurseForge slugs. In the
+  `.toc`, all three stay in `## OptionalDeps`: in the game, YoDaylight runs
+  with either Yo addon alone.
 - Tag the release `v<version>`, such as `v0.1.0`, with `git tag -a` (the
   packager reads annotated tags), and push the tag. That runs
   `.github/workflows/release.yml`: the

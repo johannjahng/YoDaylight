@@ -1,54 +1,35 @@
 local _, ns = ...
 local R = ns.Recipes
 if not R then return end
-local Yo, Inline, Mogul, Pane = R.Yo, R.Inline, R.Mogul, R.Pane
-local L, YL = ns.L, R.Yo.L
+local Yo, Inline, Pane = R.Yo, R.Inline, R.Pane
+local L = ns.L
 
 local FILTERS = { source = true, learnableOnly = true }
 
 local duiOpen = false
 
 local function place()
-    if duiOpen then
-        if Inline.Installed() then return end
-        Pane.ShowOnDaylight()
-        return
-    end
-    local mogul = Mogul.Window()
-    if mogul then
-        if Mogul.Install() then return Pane.HideOnMogul() end
-        return Pane.ShowOnMogul(mogul)
-    end
-end
-
-local function placeSoon()
-    for _, wait in ipairs({ 0.1, 0.4, 1 }) do C_Timer.After(wait, place) end
+    if duiOpen and not Inline.Installed() then Pane.ShowOnDaylight() end
 end
 
 local function changed()
     Inline.Changed()
-    Mogul.Changed()
     Pane.Changed()
 end
 
 local function apply()
     Inline.Apply()
-    Mogul.Apply()
     Pane.Apply()
 end
 
 local function toggle()
-    if Mogul.Window() and not duiOpen and Mogul.Toggle() then return end
     R.Toggle()
     ns.Say(R.Enabled() and L["Missing recipes shown."] or L["Missing recipes hidden."])
 end
 
 local function enable()
     Yo.OnSettingChanged(function(key)
-        if FILTERS[key] then
-            Mogul.ToTop()
-            Pane.ToTop()
-        end
+        if FILTERS[key] then Pane.ToTop() end
         apply()
         if key == "enabled" then place() end
     end)
@@ -72,10 +53,7 @@ local function enable()
                              "NEW_RECIPE_LEARNED", "SKILL_LINES_CHANGED" }) do
         pcall(events.RegisterEvent, events, event)
     end
-    events:SetScript("OnEvent", function(_, event)
-        if event == "TRADE_SKILL_SHOW" then placeSoon() end
-        changed()
-    end)
+    events:SetScript("OnEvent", changed)
 end
 
 ns.parts[#ns.parts + 1] = { key = "recipes", Enable = enable }

@@ -1,5 +1,5 @@
 -- YoMissingSkills's part: its missing skills on Daylight UI's Skills page, read through its API
--- (YoMissingSkills/docs/api.md). DaylightMogul has no Skills page.
+-- (YoMissingSkills/docs/api.md).
 
 local _, ns = ...
 

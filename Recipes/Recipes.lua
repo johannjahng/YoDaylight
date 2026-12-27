@@ -1,5 +1,5 @@
--- YoMissingRecipes's part: its missing recipes in Daylight UI's and DaylightMogul's profession
--- windows, read through its API (YoMissingRecipes/docs/api.md).
+-- YoMissingRecipes's part: its missing recipes in Daylight UI's profession window,
+-- read through its API (YoMissingRecipes/docs/api.md).
 
 local _, ns = ...
 
