@@ -47,12 +47,10 @@ checkouts of YoMissingRecipes and YoMissingSkills.
   the faction and the mode:
   - `dui`: Daylight UI's recipe list, its chips and search, and its Skills
     page.
-  - `duifallback`: Daylight UI's recipe list can't be reached, so the panel
-    docked beside its window shows.
+  - `duifallback`: with only YoMissingRecipes installed, and Daylight UI's
+    recipe list can't be reached, so the panel docked beside its window shows.
+  - `skillsonly`: with only YoMissingSkills installed.
   - `nodui`: without Daylight UI; YoDaylight bridges nothing.
-  - `recipesonly`, `skillsonly`: Daylight UI with only that Yo addon installed;
-    the other's part stays off.
-  - `none`: Daylight UI with neither; YoDaylight bridges nothing.
 - `uvx rumdl@0.4.2 fmt .` and `uvx rumdl@0.4.2 check .`: format and check the
   Markdown files.
 
@@ -80,8 +78,10 @@ you are done.
 - Write those models from what Daylight UI does, never by copying its
   code. When YoDaylight starts using another part of it, add it
   to the models and add checks for it.
-- Run the harness in at least one Chinese and one English game language, for
-  both factions, and in every mode before you commit.
+- Check each thing once. Repeat a check for another profession or setting only
+  when YoDaylight does something different there.
+- Before you commit, run the harness with `zhTW Horde` in each of the four
+  modes, and with `enUS Alliance dui`.
 - The harness also fails when the `.toc` breaks Daylight UI's naming rules
   for plugins: a title without `(DaylightUI Plugin)`, or the wrong `Category`
   or `Group`, or when YoDaylight registers with Daylight UI.
