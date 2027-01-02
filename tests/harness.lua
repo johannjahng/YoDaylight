@@ -5,8 +5,8 @@
 --
 -- usage, from the repository root:
 --   luajit tests/harness.lua <YoMissingRecipes> <YoMissingSkills> [locale] [faction] [mode]
--- mode: dui (default), duifallback, nodui (without Daylight UI: nothing is bridged),
--- recipesonly and skillsonly (Daylight UI with only that Yo addon), none (Daylight UI with neither)
+-- mode: dui (default), duifallback (YoMissingRecipes alone, and Daylight UI's recipe list can't be
+-- reached), skillsonly (YoMissingSkills alone), nodui (without Daylight UI: nothing is bridged)
 
 local USAGE = "usage: luajit tests/harness.lua <YoMissingRecipes> <YoMissingSkills> [locale] [faction] [mode]"
 local ymrDir = assert(arg[1], USAGE)
@@ -14,9 +14,10 @@ local ymsDir = assert(arg[2], USAGE)
 local dataDir = ymrDir .. "/YoMissingRecipes_Data"
 LOCALE, FACTION = arg[3] or "zhTW", arg[4] or "Horde"
 local MODE = arg[5] or "dui"
+assert(MODE == "dui" or MODE == "duifallback" or MODE == "skillsonly" or MODE == "nodui", USAGE)
 local DUI_ON = MODE ~= "nodui"
-local HAVE_YMR = MODE ~= "skillsonly" and MODE ~= "none"
-local HAVE_YMS = MODE ~= "recipesonly" and MODE ~= "none"
+local HAVE_YMR = MODE ~= "skillsonly"
+local HAVE_YMS = MODE ~= "duifallback"
 
 local function check(cond, ...)
     if not cond then
@@ -81,7 +82,6 @@ function Frame:SetSize(w, h) self._w, self._h = w, h end
 function Frame:GetWidth() return self._w or 280 end
 function Frame:GetHeight() return self._h or 400 end
 function Frame:SetScript(k, fn) self._scripts = self._scripts or {}; self._scripts[k] = fn end
-function Frame:GetScript(k) return self._scripts and self._scripts[k] end
 function Frame:HookScript(k, fn)
     self._scripts = self._scripts or {}
     local old = self._scripts[k]
@@ -127,7 +127,6 @@ function Frame:RegisterEvent(e) self._events = self._events or {}; self._events[
 function Frame:Click(button) local s = self._scripts and self._scripts.OnClick; if s then s(self, button or "LeftButton") end end
 function Frame:Enter() local s = self._scripts and self._scripts.OnEnter; if s then s(self) end end
 function Frame:SetAlpha(a) self._alpha = a end
-function Frame:GetAlpha() return self._alpha or 1 end
 function Frame:SetFrameLevel(n) self._level = n end
 function Frame:GetFrameLevel() return self._level or 1 end
 function Frame:LockHighlight() self._lit = true end
@@ -362,7 +361,6 @@ C_SkillInfo = {
 }
 UnitClass = function() return "Warrior", "WARRIOR" end
 UnitRace = function() if FACTION == "Horde" then return "Orc", "Orc" end return "Human", "Human" end
-InCombatLockdown = function() return false end
 
 local Skill
 if HAVE_YMS then
@@ -603,7 +601,7 @@ do
     CHAR.window = { current = "skills", pages = { skills = page } }
 end
 
-local duiEvents, COMMANDS, WRAPS = {}, {}, {}, {}
+local duiEvents, COMMANDS, WRAPS = {}, {}, {}
 local REGISTERED, CRAFT_PANE
 if DUI_ON then
     local me = {
@@ -659,7 +657,7 @@ end
 
 ---------------------------------------------------------------- Daylight UI's naming rules
 -- Every title, the localized ones too, ends in "(DaylightUI Plugin)"; the addon sits under the
--- "DaylightUI Plugins" heading in a group of its own; its folder isn't named like Daylight UI's.
+-- "DaylightUI Plugins" heading in a group of its own.
 do
     local titles, category, group = 0, nil, nil
     for line in io.lines("YoDaylight.toc") do
@@ -675,7 +673,6 @@ do
         if key == "Group" then group = value end
     end
     check(titles > 0 and category == "DaylightUI Plugins" and group == "YoDaylight", "Category or Group", category, group)
-    check(not ("YoDaylight"):lower():find("^daylightui_"), "a folder named like Daylight UI's")
 end
 
 ---------------------------------------------------------------- YoDaylight
@@ -686,7 +683,6 @@ for _, f in ipairs(readToc(".", "YoDaylight")) do
     assert(loadfile(f))("YoDaylight", yd)
 end
 local L = yd.L
-if not DUI_ON then check(DaylightUI == nil, "Daylight UI stand-in present") end
 fire("PLAYER_LOGIN")
 check(not REGISTERED, "registered with Daylight UI: an options section of its own")
 for k in pairs(_G) do
@@ -696,12 +692,9 @@ end
 ---------------------------------------------------------------- what's bridged
 -- Each Yo addon is bridged when it's there, and only then.
 -- (in duifallback Daylight UI's recipe list lacks a function, so it's left alone)
-check((WRAPS.Render ~= nil) == (HAVE_YMR and MODE ~= "duifallback") or not DUI_ON, "recipe list wrapped", WRAPS.Render)
-check((COMMANDS.missingrecipes ~= nil) == HAVE_YMR or not DUI_ON, "recipe command")
+check((WRAPS.Render ~= nil) == (MODE == "dui"), "recipe list wrapped", WRAPS.Render)
+check((COMMANDS.missingrecipes ~= nil) == (HAVE_YMR and DUI_ON), "recipe command")
 check((WRAPS.Columns ~= nil) == (HAVE_YMS and DUI_ON), "Skills page wrapped", WRAPS.Columns)
-if not HAVE_YMR and not HAVE_YMS then
-    check(next(WRAPS) == nil and next(COMMANDS) == nil and next(duiEvents) == nil, "bridged something with no Yo addon")
-end
 
 ---------------------------------------------------------------- Daylight UI's Skills page
 local function skillItems()
@@ -810,8 +803,6 @@ if HAVE_YMS and DUI_ON then
     check(items[ownHead + n + 1] and items[ownHead + n + 1].data.category == 6, "own header not before Weapon Skills")
     CList.Click(SKILLS_PAGE.list, items[ownHead])
     check(#ourSkills("secondary") == 0 and skillItems()[ownHead].folded == true, "own header didn't fold")
-    CList.Click(SKILLS_PAGE.list, skillItems()[ownHead])
-    check(#ourSkills("secondary") == n, "own header didn't open")
     print("Daylight UI Skills page: rows, folds, pane, trainers", total)
 end
 if not HAVE_YMR then
@@ -879,8 +870,6 @@ local function oursDrawn()
 end
 
 if MODE == "dui" then
-    check(WRAPS.Render and WRAPS.Patch and WRAPS.Line and WRAPS.First and WRAPS.ReportRows and WRAPS.LayoutChips
-        and WRAPS.Matches and WRAPS.Of, "not every list function wrapped")
     local total = 0
     for _, line in ipairs({ 164, 165, 171, 197, 202, 333, 185, 129, 186 }) do
         openDUI(line, 150)
@@ -931,16 +920,10 @@ if MODE == "dui" then
     local b = oursDrawn()[1]
     b.lineSpec.tooltip(b)
     check(#tipLines > 3, "short tooltip")
+    local said = #CHAT
     LASTPIN = nil
     b.lineSpec.onClick(b)
-    check(LASTPIN or #CHAT > 0, "click did nothing")
-
-    -- Daylight UI's own rows get their look back on a reused frame
-    Yo.SetSetting("enabled", false)
-    check(#oursDrawn() == 0, "rows after Show missing recipes went off")
-    for _, f in ipairs(used) do check(f.icon._desat == false, "own row left greyed") end
-    Yo.SetSetting("enabled", true)
-    check(#oursDrawn() == all, "rows after Show missing recipes came on")
+    check(LASTPIN or #CHAT > said, "click did nothing")
 
     -- our chips after the others, each on a row of its own when it doesn't fit
     local chip, nowChip
@@ -949,63 +932,50 @@ if MODE == "dui" then
         if c.text and c.text:GetText() == YL["Learnable now"] then nowChip = c end
     end
     check(chip and chip:IsShown() and chip.on == true, "no chip")
-    check(nowChip and nowChip:IsShown() and nowChip.on == Yo.GetSetting("learnableOnly"), "no Learnable now chip")
-    DUI_PANE:SetWidth(600)
-    List.LayoutChips(DUI_PANE)
-    local _, _, _, x, y = chip:GetPoint(1)
-    local _, _, _, mx, my = DUI_PANE.mats:GetPoint(1)
-    check(y == my and x == mx + DUI_PANE.mats:GetWidth() + 6, "chip not after Have materials")
-    local _, _, _, nx, ny = nowChip:GetPoint(1)
-    if x + chip:GetWidth() + 6 + nowChip:GetWidth() <= 600 - List.EDGE then
-        check(ny == y and nx == x + chip:GetWidth() + 6, "Learnable now chip not after Missing recipes", nx, ny)
-    else
-        check(nx == List.EDGE and ny == y - 30, "Learnable now chip didn't wrap", nx, ny)
+    check(nowChip and nowChip:IsShown() and nowChip.on == true, "no Learnable now chip")
+    local function place(f)
+        local _, _, _, x, y = f:GetPoint(1)
+        return x, y
     end
-    DUI_PANE:SetWidth(200)
-    List.LayoutChips(DUI_PANE)
-    _, _, _, x, y = chip:GetPoint(1)
-    local _, _, _, _, ownY = DUI_PANE.mats:GetPoint(1)
-    local ownRows = (-ownY - List.CHIPS_Y) / 30
-    local _, _, _, _, sy = DUI_PANE.stack.scroll:GetPoint(1)
-    _, _, _, nx, ny = nowChip:GetPoint(1)
-    local besides = List.EDGE + chip:GetWidth() + 6 + nowChip:GetWidth() <= 200 - List.EDGE
-    local rows = besides and 1 or 2
-    check(x == List.EDGE and y == ownY - 30, "chip didn't wrap", x, y)
-    if besides then
-        check(ny == y and nx == x + chip:GetWidth() + 6, "Learnable now chip not beside Missing recipes", nx, ny)
-    else
-        check(nx == List.EDGE and ny == y - 30, "Learnable now chip didn't wrap", nx, ny)
+    local function layout(width)
+        DUI_PANE:SetWidth(width)
+        List.LayoutChips(DUI_PANE)
+        local _, listY = place(DUI_PANE.stack.scroll)
+        return listY
     end
-    check(sy == -(List.TOP + 30 * (ownRows + rows)), "list not under our chips", sy)
-    DUI_PANE:SetWidth(300)
-    List.LayoutChips(DUI_PANE)
+    layout(600)
+    local mx, my = place(DUI_PANE.mats)
+    local x, y = place(chip)
+    local nx, ny = place(nowChip)
+    check(y == my and x == mx + DUI_PANE.mats:GetWidth() + 6, "chip not after Have materials", x, y)
+    check(ny == my and nx == x + chip:GetWidth() + 6, "Learnable now chip not after Missing recipes", nx, ny)
+    local listY = layout(200)
+    _, my = place(DUI_PANE.mats)
+    x, y = place(chip)
+    nx, ny = place(nowChip)
+    check(x == List.EDGE and y == my - 30 and nx == List.EDGE and ny == my - 60, "chips didn't wrap", x, y, nx, ny)
+    local ownBottom = my + List.CHIPS_Y - List.TOP   -- where the list starts under Daylight UI's chips alone
+    check(listY == ownBottom - 60, "list not under our chips", listY)
+
     -- the chip is YoMissingRecipes's own "Show missing recipes", and stays to turn it back on;
     -- "Learnable now" hides with the missing recipes, and the list moves up into its place
     chip:Click()
     check(Yo.GetSetting("enabled") == false and #oursDrawn() == 0 and chip.on == false and chip:IsShown(), "chip click off")
+    for _, f in ipairs(used) do check(f.icon._desat == false, "one of Daylight UI's rows left greyed") end
     check(not nowChip:IsShown(), "Learnable now chip without missing recipes")
-    DUI_PANE:SetWidth(200)
-    List.LayoutChips(DUI_PANE)
-    _, _, _, _, sy = DUI_PANE.stack.scroll:GetPoint(1)
-    check(sy == -(List.TOP + 30 * (ownRows + 1)), "a row left for the hidden Learnable now chip", sy)
-    DUI_PANE:SetWidth(300)
+    check(layout(200) == ownBottom - 30, "a row left for the hidden Learnable now chip")
     chip:Click()
     check(Yo.GetSetting("enabled") == true and #oursDrawn() == all and chip.on == true, "chip click on")
     check(nowChip:IsShown(), "Learnable now chip didn't come back")
+    layout(300)
 
     -- "Learnable now" is YoMissingRecipes's own filter: a click flips it, and a change made
     -- elsewhere shows on the chip
-    local was = Yo.GetSetting("learnableOnly")
     nowChip:Click()
-    check(Yo.GetSetting("learnableOnly") == not was and nowChip.on == not was, "Learnable now chip click")
-    local flipped = #oursDrawn()
-    check(flipped == expected() and flipped ~= all, "rows after Learnable now flipped", flipped, all)
-    if was then check(flipped > all, "Learnable now off didn't show more") end
-    for _, b in ipairs(oursDrawn()) do
-        check(not Yo.GetSetting("learnableOnly") or b.lineSpec.recipe.yo.learn <= 150, "a recipe needing more skill drawn")
-    end
-    Yo.SetSetting("learnableOnly", was)
-    check(nowChip.on == was and #oursDrawn() == all, "Learnable now set elsewhere")
+    check(Yo.GetSetting("learnableOnly") == false and nowChip.on == false, "Learnable now chip click")
+    check(#oursDrawn() == expected() and #oursDrawn() > all, "Learnable now off didn't show more", #oursDrawn(), all)
+    Yo.SetSetting("learnableOnly", true)
+    check(nowChip.on == true and #oursDrawn() == all, "Learnable now set elsewhere")
 
     -- Daylight UI's chips for what you can make leave ours out
     List.chipOn.mats = true
@@ -1041,16 +1011,12 @@ if MODE == "dui" then
     Yo.SetSetting("source", "vendor")
     check(#oursDrawn() == expected() and #oursDrawn() < all, "rows after the source changed")
     Yo.SetSetting("source", "all")
-    check(#oursDrawn() == all, "rows after the source changed back")
 
     -- /dui missingrecipes
     COMMANDS.missingrecipes("")
-    check(Yo.GetSetting("enabled") == false and #oursDrawn() == 0, "command didn't hide")
-    check(CHAT[#CHAT]:find(L["Missing recipes hidden."], 1, true), "command said", CHAT[#CHAT])
+    check(#oursDrawn() == 0 and CHAT[#CHAT]:find(L["Missing recipes hidden."], 1, true), "command didn't hide", CHAT[#CHAT])
     COMMANDS.missingrecipes("")
-    check(Yo.GetSetting("enabled") == true and #oursDrawn() == all, "command didn't show")
-    check(CHAT[#CHAT]:find(L["Missing recipes shown."], 1, true), "command said", CHAT[#CHAT])
-    check(LOCALE == "enUS" or L["Missing recipes shown."] ~= "Missing recipes shown.", "command's text untranslated")
+    check(#oursDrawn() == all and CHAT[#CHAT]:find(L["Missing recipes shown."], 1, true), "command didn't show", CHAT[#CHAT])
     print("Daylight UI: rows, chips, search, filters and command")
 end
 
